@@ -1,0 +1,50 @@
+[model]
+id = "deepseek-v4-flash"
+name = "DeepSeek V4 Flash"
+family = "deepseek-v4"
+source = "huggingface"
+repo = "deepseek-ai/DeepSeek-V4-Flash"
+architecture = "moe"
+total_parameters = 284000000000
+active_parameters_per_token = 13000000000
+layers = 43
+routed_experts = 256
+experts_per_token = 6
+shared_experts = 1
+hidden_size = 4096
+moe_intermediate_size = 2048
+
+[runtime]
+backend = "llamacpp"
+context_size = 8192
+max_tokens = 4096
+temperature = 0.6
+top_p = 0.95
+stream = true
+
+[memory]
+unified_memory_gb = 128
+target_max_memory_gb = 112
+reserve_system_memory_gb = 16
+mmap = true
+expert_cache = true
+expert_cache_gb = 24
+allow_ssd_offload = true
+offload_path = "~/.sparkllm/offload"
+
+[quantization]
+policy = "moe_mixed_low_memory"
+routed_experts = "iq2_xs"
+frequent_experts = "q3_k_m"
+rare_experts = "iq1_m"
+router = "q8_0"
+attention = "q6_k"
+shared_expert = "q4_k_m"
+embeddings = "q8_0"
+lm_head = "q8_0"
+norms = "fp16"
+
+[server]
+openai_compatible = true
+host = "127.0.0.1"
+port = 11435

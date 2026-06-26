@@ -1,0 +1,33 @@
+[server]
+host = "127.0.0.1"
+port = 11435
+# api_key = "local-key"
+
+[runtime]
+default_model = "deepseek-v4-flash"
+context_size = 8192
+max_tokens = 4096
+temperature = 0.6
+top_p = 0.95
+top_k = 40
+
+[backend]
+# Use "mock" for installation tests. Switch to "llamacpp" when model_path exists.
+kind = "mock"
+llama_cpp_binary = "llama-cli"
+llama_server_binary = "llama-server"
+# model_path = "/home/dgx/.sparkllm/models/deepseek-v4-flash/model.gguf"
+gpu_layers = -1
+mmap = true
+# endpoint = "http://127.0.0.1:8080"
+
+[paths]
+models_dir = "~/.sparkllm/models"
+cache_dir = "~/.sparkllm/cache"
+offload_dir = "~/.sparkllm/offload"
+logs_dir = "~/.sparkllm/logs"
+registry_dir = "configs/models"
+
+[security]
+rate_limit_per_minute = 60
+allow_remote_bind = false

@@ -1,0 +1,20 @@
+services:
+  sparkllm:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    platform: linux/arm64
+    ports:
+      - "11435:11435"
+    environment:
+      SPARKLLM_CONFIG: /app/configs/sparkllm.example.toml
+      HF_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - sparkllm-models:/root/.sparkllm/models
+      - sparkllm-cache:/root/.sparkllm/cache
+      - sparkllm-offload:/root/.sparkllm/offload
+
+volumes:
+  sparkllm-models:
+  sparkllm-cache:
+  sparkllm-offload:

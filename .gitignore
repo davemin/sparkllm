@@ -1,0 +1,9 @@
+/target/
+/.env
+/.env.*
+!/configs/*.example.toml
+*.log
+*.gguf
+*.safetensors
+*.bin
+.DS_Store
